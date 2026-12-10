@@ -26,7 +26,7 @@ Fine-tuning uses only the public Kaggle Reddit dataset. **No NABRA user data is 
 5. **Temperature = 0** for classification.
 6. Very short, empty, non-English or off-topic input → ask the user to rewrite, no classification.
 7. Both the screening questions and recommendation templates are specialist-reviewed, ensuring no free-form medical advice is generated.
-8. A permanent notice: *"This is a screening aid, not a diagnosis."*
+8. A permanent notice: *"This is a screening aid, not a diagnosis"*.
 9. Measured errors (precision/recall, false negatives) are reported openly.
 
 ## 5. Safety
