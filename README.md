@@ -112,14 +112,12 @@ python ml/evaluation/evaluate.py --predictions results/*.csv
 
 How each point from the defense was addressed: [`docs/committee-feedback.md`](docs/committee-feedback.md).
 
-## 10. Team
+## 10. Team Members
 
-| Name |
-|---|
-| Amani Alshahrany  |
-| Hanin Alasmari  |
-| Noha Alamawi  |
-| Raneem Alharbi  |
+. Amani Alzuhayry  
+. Hanin Alasmari  
+. Noha Alamawi  
+. Raneem Alharbi  
 
 *(If the repository is public, consider removing student IDs.)*
 
