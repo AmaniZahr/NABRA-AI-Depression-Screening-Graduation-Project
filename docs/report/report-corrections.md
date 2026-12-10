@@ -1,4 +1,5 @@
 # Report Corrections — replacement text
+> **Status: Internal working document.** Replacement text for the report; to be removed once applied.
 
 Apply these in the Word report. Section numbers refer to the submitted report (PC7 Final Report, 1448H).
 
@@ -52,7 +53,7 @@ Also fix the numbering typo in §1.3.2 (two items numbered "2") and the "Q-numbe
 4. The training data comes from Reddit posts and may not represent all populations or writing styles.
 5. The system does not provide diagnosis or treatment; it is for screening and informational purposes only.
 
-## 6. §2.3 Comparison tables — study names instead of numbers (Dr. Noura's comment)
+## 6. §2.3 Comparison tables — study names instead of numbers (Commitee's comment)
 In **Table 11**, replace the first column labels:
 | Old | New |
 |---|---|
