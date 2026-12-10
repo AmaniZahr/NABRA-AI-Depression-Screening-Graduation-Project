@@ -114,10 +114,10 @@ How each point from the defense was addressed: [`docs/committee-feedback.md`](do
 
 ## 10. Team Members
 
-. Amani Alzuhayry  
-. Hanin Alasmari  
-. Noha Alamawi  
-. Raneem Alharbi  
+- Amani Alzuhayry  
+- Hanin Alasmari  
+- Noha Alamawi  
+- Raneem Alharbi  
 
 *(If the repository is public, consider removing student IDs.)*
 
