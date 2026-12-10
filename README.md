@@ -2,6 +2,8 @@
 
 > ⚠️ **NABRA is a screening-support tool, not a medical diagnosis.** It does not replace a mental-health professional. If you are in distress or in danger, contact a qualified professional or your local emergency services immediately.
 
+> **Project Status: Work in progress (Graduation Project).** The design and report are complete; the machine-learning scripts are provided but the experiments have not been run yet; the web application (backend/frontend) is not yet implemented in this repository. Sections below describe the **intended design** unless marked otherwise.
+
 **Graduation Project (1)** — Section PC7, College of Computer and Information Sciences (CCIS), Princess Nourah bint Abdulrahman University (PNU), Riyadh, KSA — 1448H
 **Supervisor:** Dr. Kashish Ara Shakil
 
@@ -9,18 +11,18 @@
 
 ## 1. Overview
 
-Many people struggle to recognize early signs of depression, and fixed-response questionnaires limit self-expression. NABRA is an AI-powered web system where users answer guided open-ended questions **in English free text**. The system then:
+Many people struggle to recognize early signs of depression, and fixed-response questionnaires limit self-expression. NABRA is designed as an AI-powered web system where users answer guided open-ended questions **in English free text**. The system is designed to:
 
-- classifies the responses as **Depression / Not Depression**,
-- shows an **estimated depression-related score**,
-- lists **detected indicators** (e.g. sadness, hopelessness, loss of interest, worthlessness, lack of motivation) with levels **Low / Moderate / High**,
-- gives **explanations** supported by phrases from the user's own text,
-- offers **supportive recommendations** and a **Self-Help Resources** page (including professional-help and emergency information),
-- lets the user **choose** whether to save, review, or delete results.
+- classify the responses as **Depression / Not Depression**,
+- show an **estimated depression-related score**,
+- list **detected indicators** (e.g. sadness, hopelessness, loss of interest, worthlessness, lack of motivation) with levels **Low / Moderate / High**,
+- give **explanations** supported by phrases from the user's own text,
+- offer **supportive recommendations** and a **Self-Help Resources** page (including professional-help and emergency information),
+- let the user **choose** whether to save, review, or delete results.
 
 **Intended users:** adults who can write in English. The training data (public Reddit posts) is general-population text, so NABRA does not claim to be specific to students; students are one possible use case.
 
-## 2. Method (what exactly we do)
+## 2. Method
 
 We use a **pre-trained GPT language model** and **fine-tune** it for binary depression-text classification. We do **not** train any model from scratch.
 
@@ -31,23 +33,23 @@ We use a **pre-trained GPT language model** and **fine-tune** it for binary depr
 | Role-based prompting | Baseline | Model assigned a specific role |
 | **Fine-tuned GPT** | **Main method** | Pre-trained GPT supervised-fine-tuned on labeled posts |
 
-All approaches are evaluated on the **same held-out test set** using **Accuracy, Precision, Recall, and F1-score**. Prompt engineering is also used inside the application to produce a structured output (indicators, levels, explanation).
+All approaches are evaluated on the **same held-out test set** using **Accuracy, Precision, Recall, and F1-score**.
 
 ### Dataset
 **Depression: Reddit Dataset** (Kaggle) — 7,731 English posts: 3,900 *Not Depression* (0) and 3,831 *Depression* (1).
-Cleaning: missing values, duplicates, label checks, whitespace normalization (negations and emotional wording are preserved). Stratified split **70% train / 15% validation / 15% test** with a fixed seed. See [`data/README.md`](data/README.md). *The raw dataset is not included in this repository.*
+Planned preparation: check missing values, duplicates and labels; normalize whitespace while preserving negations and emotional wording; stratified **70% train / 15% validation / 15% test** split with a fixed seed. See [`data/README.md`](data/README.md). *The raw dataset is not included in this repository.*
 
 ### Results
+> **Status: Pending.** Experiments have not been run yet. This table will be filled from `results/comparison.csv`.
+
 | Method | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Zero-shot | TBD | TBD | TBD | TBD |
-| Few-shot | TBD | TBD | TBD | TBD |
-| Role-based | TBD | TBD | TBD | TBD |
-| Fine-tuned GPT | TBD | TBD | TBD | TBD |
+| Zero-shot | *Pending* | *Pending* | *Pending* | *Pending* |
+| Few-shot | *Pending* | *Pending* | *Pending* | *Pending* |
+| Role-based | *Pending* | *Pending* | *Pending* | *Pending* |
+| Fine-tuned GPT | *Pending* | *Pending* | *Pending* | *Pending* |
 
-*(Filled in from `results/comparison.csv` after the experiments are run.)*
-
-## 3. System architecture
+## 3. System architecture (design)
 
 Layered architecture with four layers:
 
@@ -58,21 +60,21 @@ Layered architecture with four layers:
 
 Database: `Person`, `Screening_Questions`, `Screening_Results` — see [`db/schema.sql`](db/schema.sql).
 
-## 4. Main features
+## 4. Planned features
 
 **User:** sign up / log in / reset password / edit profile / delete account / log out · start a screening · submit English free-text answers · view score, indicators and explanation · receive recommendations · browse self-help & emergency resources · save, view and delete screening history.
 **Admin:** log in / log out · view and manage user accounts · view, add, edit and delete screening questions.
 
-Updated use cases: [`docs/design/use-cases-revised.md`](docs/design/use-cases-revised.md).
+Use cases: [`docs/design/use-cases-revised.md`](docs/design/use-cases-revised.md).
 
-## 5. Privacy, security and safety
+## 5. Privacy, security and safety (design commitments)
 
 - Results are saved **only with the user's consent**; users can delete them or their account at any time.
-- User answers are **not written to application logs**; passwords are **hashed**; connections use **HTTPS**.
+- User answers are **not to be written to application logs**; passwords are **hashed**; connections use **HTTPS**.
 - Only the answers (no name/email/phone) are sent to the LLM API.
-- **No real user data is ever used for training** — fine-tuning uses only the public dataset.
-- **Hallucination controls:** structured JSON output, schema validation, evidence phrases must appear verbatim in the user's text, low-confidence/invalid input handling, temperature 0, and a permanent "not a diagnosis" notice.
-- Screening questions and recommendations are reviewed by a mental-health specialist ([`docs/clinical-review.md`](docs/clinical-review.md)).
+- **No real user data is used for training** — fine-tuning uses only the public dataset.
+- **Hallucination controls (planned):** structured JSON output, schema validation, evidence phrases must appear verbatim in the user's text, handling of low-confidence/invalid input, temperature 0, and a permanent "not a diagnosis" notice.
+- Screening questions and recommendations are **to be reviewed by a mental-health specialist** ([`docs/clinical-review.md`](docs/clinical-review.md)) — review is currently pending.
 
 Details: [`docs/privacy-and-safety.md`](docs/privacy-and-safety.md).
 
@@ -87,11 +89,11 @@ Details: [`docs/privacy-and-safety.md`](docs/privacy-and-safety.md).
 ## 7. Repository structure
 
 ```
-docs/        report corrections, revised design, committee feedback log, privacy & safety, clinical review
-data/        dataset instructions and splits (raw data not committed)
+docs/        design, privacy & safety, clinical review, committee feedback log
+data/        dataset instructions (raw data not committed)
 ml/          baseline_prompting/, finetuning/, evaluation/
-backend/     authentication, screening, LLM client, input validation
-frontend/    web pages (including Self-Help Resources)
+backend/     (not yet implemented)
+frontend/    (not yet implemented)
 db/          schema.sql
 ```
 
@@ -108,18 +110,13 @@ python ml/finetuning/run_finetune.py
 python ml/evaluation/evaluate.py --predictions results/*.csv
 ```
 
-## 9. Committee feedback
+## 9. Team
 
-How each point from the defense was addressed: [`docs/committee-feedback.md`](docs/committee-feedback.md).
+- Amani Alzuhayry
+- Hanin Alasmari
+- Noha Alamawi
+- Raneem Alharbi
 
-## 10. Team Members
+## 10. License & disclaimer
 
-- Amani Alzuhayry  
-- Hanin Alasmari  
-- Noha Alamawi  
-- Raneem Alharbi  
-
-
-## 11. License & disclaimer
-
-For academic purposes. Not a medical device. Choose a license before making the repository public.
+For academic purposes. Not a medical device. See the `LICENSE` file once added.
