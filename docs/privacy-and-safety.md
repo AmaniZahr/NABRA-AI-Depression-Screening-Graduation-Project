@@ -1,31 +1,35 @@
 # Privacy, Data Security & Hallucination Handling
 
-> Fill in the final decisions with your supervisor. Items below are the intended design.
+## 1. What data exists
+| Data | Stored? | Notes |
+|---|---|---|
+| Account (name, email, phone, password) | Yes | Password stored only as a hash |
+| Answers typed during screening | **No**, unless the user saves the result | Not written to logs |
+| Saved results (classification, score, indicators, explanation, recommendations, date) | Only if the user presses Save | User can delete any time; deleting the account deletes its results |
 
-## 1. Data privacy
-- User answers are processed for analysis; **stored only if the user chooses to save** the result.
-- Raw answer text is **not written to server logs**.
-- Passwords are hashed (never stored in plain text); HTTPS/TLS everywhere.
-- Users can view and delete saved results and their account.
-- Secrets live in `.env` (git-ignored).
-
-## 2. Third-party LLM API
-- Use the provider's API settings/terms that state API data is not used for model training, and document the retention policy actually in force. (Verify against the provider's current documentation before the defense; do not claim guarantees you have not checked.)
-- Send only the minimum needed: the answers, no name, email, or phone.
-- No identifiers are attached to API requests.
+## 2. Protecting user text when using an LLM API
+1. Send **only the answers** — never name, email, phone or user ID.
+2. Use the provider's **API** (not a consumer chat app) and its settings/terms about data usage and retention; **we document the terms that apply to our account** and cite them in the report. *(Check the provider's current policy before the defense and state only what it actually guarantees.)*
+3. No logging/monitoring tool captures request or response bodies.
+4. API keys live in environment variables (`.env`, git-ignored), never in code.
+5. All traffic uses HTTPS; database access restricted to the backend.
+6. Residual risk is acknowledged honestly in the limitations: text must leave our server to reach the provider; for a production deployment a self-hosted open model would remove this dependency.
 
 ## 3. Training data
-- Fine-tuning uses only the public Kaggle Reddit dataset. **No real NABRA user data is ever used for training.**
+Fine-tuning uses only the public Kaggle Reddit dataset. **No NABRA user data is ever used for training or evaluation.**
 
-## 4. Hallucination & reliability
-- Force structured JSON output (label, score, indicators, levels, evidence).
-- Validate against a schema; reject/retry malformed output.
-- Every evidence phrase must be an exact substring of the user's text, otherwise it is dropped.
-- Low-confidence / empty input → neutral message, not a classification.
-- Temperature 0 for classification.
-- Always show: "This is not a medical diagnosis."
-- Report measured error rates (precision/recall) honestly in the evaluation.
+## 4. Hallucination & reliability controls
+1. Model must return **JSON** in a fixed schema (label, score, indicators, levels, evidence, explanation).
+2. Output is **validated**; malformed output is retried once, then an error is shown.
+3. Every **evidence phrase must appear verbatim** in the user's text; otherwise it is dropped.
+4. Indicators come from a **closed list**; anything else is discarded.
+5. **Temperature = 0** for classification.
+6. Very short, empty, non-English or off-topic input → ask the user to rewrite, no classification.
+7. Recommendations come from **specialist-reviewed templates** selected by result/indicators, not free-form medical advice.
+8. A permanent notice: *"This is a screening aid, not a diagnosis."*
+9. Measured errors (precision/recall, false negatives) are reported openly.
 
 ## 5. Safety
-- Self-Help page includes emergency numbers and professional-help guidance.
-- Recommendations are reviewed by a specialist (`clinical-review.md`).
+- Self-Help Resources page shows professional-support and emergency information.
+- The estimated score method is validated and described as "estimated", not clinical.
+- Specialist review record: `clinical-review.md`.
