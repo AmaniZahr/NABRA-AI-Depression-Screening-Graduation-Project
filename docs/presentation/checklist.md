@@ -1,5 +1,4 @@
 # GP2 Presentation Checklist
-- [ ] Slides in **English**
 - [ ] Rehearse with a timer; stay within the allotted time (cut, don't speed up)
 - [ ] Comparison tables show **study names**, not numbers
 - [ ] One slide: "Our method" = fine-tuned GPT vs prompting baselines + results table
