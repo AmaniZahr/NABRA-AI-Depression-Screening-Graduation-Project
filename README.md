@@ -119,7 +119,6 @@ How each point from the defense was addressed: [`docs/committee-feedback.md`](do
 - Noha Alamawi  
 - Raneem Alharbi  
 
-*(If the repository is public, consider removing student IDs.)*
 
 ## 11. License & disclaimer
 
