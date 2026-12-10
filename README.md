@@ -114,12 +114,12 @@ How each point from the defense was addressed: [`docs/committee-feedback.md`](do
 
 ## 10. Team
 
-| Name | Student ID |
-|---|---|
-| Hanin Alasmari | 445008729 |
-| Amani Alshahrany | 444009263 |
-| Noha Alamawi | 444008833 |
-| Raneem Alharbi | 442001788 |
+| Name |
+|---|
+| Amani Alshahrany  |
+| Hanin Alasmari  |
+| Noha Alamawi  |
+| Raneem Alharbi  |
 
 *(If the repository is public, consider removing student IDs.)*
 
