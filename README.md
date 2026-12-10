@@ -119,4 +119,4 @@ python ml/evaluation/evaluate.py --predictions results/*.csv
 
 ## 10. License & disclaimer
 
-For academic purposes. Not a medical device. See the `LICENSE` file once added.
+For academic purposes. Not a medical device. 
