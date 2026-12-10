@@ -25,11 +25,11 @@ Fine-tuning uses only the public Kaggle Reddit dataset. **No NABRA user data is 
 4. Indicators come from a **closed list**; anything else is discarded.
 5. **Temperature = 0** for classification.
 6. Very short, empty, non-English or off-topic input → ask the user to rewrite, no classification.
-7. Recommendations come from **specialist-reviewed templates** selected by result/indicators, not free-form medical advice.
+7. Both the screening questions and recommendation templates are specialist-reviewed, ensuring no free-form medical advice is generated.
 8. A permanent notice: *"This is a screening aid, not a diagnosis."*
 9. Measured errors (precision/recall, false negatives) are reported openly.
 
 ## 5. Safety
 - Self-Help Resources page shows professional-support and emergency information.
 - The estimated score method is validated and described as "estimated", not clinical.
-- Specialist review record: `clinical-review.md`.
+- After the specialist reviews the screening questionnaire and recommendation templates, the review record will be saved in: `clinical-review.md`.
